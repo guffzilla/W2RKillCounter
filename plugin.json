@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "w2r-unit-veterancy",
+  "name": "Unit Veterancy",
+  "version": "0.2.8",
+  "author": "guffzilla",
+  "description": "Shows the selected unit's confirmed kills and rank in Warcraft II Remastered.",
+  "entry": "w2r_unit_veterancy.dll",
+  "abi": 1,
+  "min_core": "2.15.2",
+  "game_builds": ["1.0.2.2818"],
+  "capabilities": ["game.read", "hooks.raw"],
+  "affects_simulation": false,
+  "dependencies": []
+}

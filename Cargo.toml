@@ -1,0 +1,21 @@
+[package]
+name = "w2r-unit-veterancy"
+version = "0.2.8"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+license = "MIT"
+description = "Show the selected unit's confirmed kills and rank in Warcraft II Remastered"
+
+[lib]
+name = "w2r_unit_veterancy"
+crate-type = ["cdylib", "rlib"]
+
+[target.'cfg(all(target_os = "windows", target_arch = "x86"))'.dependencies]
+w2r-abi = { git = "https://github.com/hastinbe/w2r-sdk.git", rev = "b897abf568a54ae316a7cff8f4457e8e48c55dc4" }
+
+[build-dependencies]
+png = "0.17.16"
+
+[lints.clippy]
+missing_safety_doc = "allow"
