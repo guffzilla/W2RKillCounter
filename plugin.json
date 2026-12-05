@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "w2r-unit-veterancy",
   "name": "Unit Veterancy",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "author": "guffzilla",
   "description": "Shows the selected unit's confirmed kills and rank in Warcraft II Remastered.",
   "entry": "w2r_unit_veterancy.dll",

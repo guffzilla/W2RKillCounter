@@ -241,7 +241,7 @@ fn selected_unit(
         owners: 1 << owner,
         type_id: u32::from(type_id),
         flags_all: 0,
-        flags_none: W2R_UNIT_BUILDING,
+        flags_none: 0,
     };
     let mut units = [W2rUnit::default(); 256];
     let mut total = 0;
@@ -260,12 +260,19 @@ fn selected_unit(
 }
 
 fn visible_unit(units: &[W2rUnit], owner: u8, type_id: u8, serial: u32) -> bool {
+    // The Guard and Cannon Tower IDs are paired Human/Orc in the game data.
+    let (required_flags, excluded_flags) = if matches!(type_id, 96..=99) {
+        (W2R_UNIT_BUILDING | W2R_UNIT_FINISHED, 0)
+    } else {
+        (0, W2R_UNIT_BUILDING)
+    };
     units.iter().any(|unit| {
         unit.owner == u32::from(owner)
             && unit.type_id == u32::from(type_id)
             && unit.serial == serial
             && unit.hp > 0
-            && unit.flags & W2R_UNIT_BUILDING == 0
+            && unit.flags & required_flags == required_flags
+            && unit.flags & excluded_flags == 0
     })
 }
 
@@ -461,6 +468,26 @@ mod tests {
             1,
             42
         ));
+    }
+
+    #[test]
+    fn completed_guard_and_cannon_towers_can_show_kills_for_both_factions() {
+        let mut tower = W2rUnit {
+            owner: 3,
+            serial: 42,
+            hp: 100,
+            ..W2rUnit::default()
+        };
+        for type_id in [96, 97, 98, 99] {
+            tower.type_id = u32::from(type_id);
+            tower.flags = W2R_UNIT_BUILDING | W2R_UNIT_FINISHED;
+            assert!(visible_unit(&[tower], 3, type_id, 42));
+            tower.flags = W2R_UNIT_BUILDING;
+            assert!(!visible_unit(&[tower], 3, type_id, 42));
+        }
+        tower.type_id = 94;
+        tower.flags = W2R_UNIT_BUILDING | W2R_UNIT_FINISHED;
+        assert!(!visible_unit(&[tower], 3, 94, 42));
     }
 
     #[test]

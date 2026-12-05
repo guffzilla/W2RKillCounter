@@ -1,6 +1,6 @@
 # W2R Kill Counter
 
-**Unit Veterancy** tracks kills for individual units in Warcraft II Remastered. Select a living unit to see its kill count and rank badge above **Armor** in the unit panel. A unit earns one kill when it lands a confirmed killing blow. Ranks progress from Recruit to Soldier, Veteran, and Elite as kills add up.
+**Unit Veterancy** tracks kills for individual units and completed Guard and Cannon Towers in Warcraft II Remastered. Select a unit or one of these towers to see its kill count and rank badge in the unit panel. A confirmed killing blow earns one kill. Ranks progress from Recruit to Soldier, Veteran, and Elite as kills add up.
 
 This is a plugin for [W2R Mod Loader](https://github.com/hastinbe/w2r-mod-loader-releases/releases/latest). It adds a display only. Unit stats, combat rules, and match networking are unaffected.
 
@@ -9,10 +9,10 @@ This is a plugin for [W2R Mod Loader](https://github.com/hastinbe/w2r-mod-loader
 Requires Warcraft II Remastered build **1.0.2.2818** and W2R Mod Loader core **2.15.2** or newer.
 
 1. Close Warcraft II Remastered. If you haven't set up the loader yet, download and run `W2R-Mod-Loader-Setup.exe`, then open W2R Mod Loader and choose **Install the mod and plugins** on the **Home** page. [Download W2R Mod Loader](https://github.com/hastinbe/w2r-mod-loader-releases/releases/latest)
-2. Download the prebuilt plugin ZIP and keep it intact. [Download Unit Veterancy 0.2.9](https://github.com/guffzilla/W2RKillCounter/releases/download/v0.2.9/w2r-unit-veterancy-0.2.9.zip)
+2. Download the prebuilt plugin ZIP and keep it intact. [Download Unit Veterancy 0.2.10](https://github.com/guffzilla/W2RKillCounter/releases/download/v0.2.10/w2r-unit-veterancy-0.2.10.zip)
 3. In W2R Mod Loader, open **Settings** and enable **Allow native plugins (DLLs) from files**.
-4. Open **Installed → Install from file** and select `w2r-unit-veterancy-0.2.9.zip`. Review and approve `game.read` and `hooks.raw` when prompted.
-5. Confirm **Unit Veterancy** is enabled under **Installed**, then launch Warcraft II through Battle.net. Start a custom game and select one unit. A fresh unit shows **Recruit** and **0 kills**. Its first confirmed kill promotes it to **Soldier**.
+4. Open **Installed → Install from file** and select `w2r-unit-veterancy-0.2.10.zip`. Review and approve `game.read` and `hooks.raw` when prompted.
+5. Confirm **Unit Veterancy** is enabled under **Installed**, then launch Warcraft II through Battle.net. In a custom game, select a fresh unit or a newly completed Guard or Cannon Tower. It starts at **Recruit** with **0 kills**. Its first confirmed kill promotes it to **Soldier**.
 
 Use **Install from file** again to update an earlier version. To turn the plugin off, disable **Unit Veterancy** in the manager and relaunch War2. [Report test results or problems](https://github.com/guffzilla/W2RKillCounter/issues)
 
@@ -25,7 +25,7 @@ Use **Install from file** again to update an earlier version. To turn the plugin
 | 3–5 | Veteran | Three gold chevrons |
 | 6+ | Elite | A gold crown and three chevrons |
 
-The readout is designed for single-player, multiplayer, observer mode, and replay playback. In live games you can inspect your own units and visible enemy units. Groups, buildings, and neutral units are excluded. Other players can join without the plugin. Live multiplayer and replay kill counting are still being tested.
+The readout is designed for single-player, multiplayer, observer mode, and replay playback. In live games you can inspect your own units and visible enemy units. Starting in 0.2.10, completed Human and Orc Guard Towers and Cannon Towers also show their individual kill count and rank. Groups, neutral units, and other buildings are excluded. Other players can join without the plugin. Live multiplayer and replay kill counting are still being tested.
 
 ## Build the install package from source
 
@@ -49,7 +49,7 @@ Install the ZIP from `dist` using the [same steps as the test build](#install-th
 
 ## How it works
 
-1. **Attribute the killing blow.** War2's kill-credit routine supplies a player and a victim. The plugin observes the surrounding damage call to identify the attacker. When the two calls agree on the victim, the plugin adds one kill to that attacker. It skips buildings, neutral victims, same-owner casualties, and deaths without a matching attacker.
+1. **Attribute the killing blow.** War2's kill-credit routine supplies a player and a victim. The plugin observes the surrounding damage call to identify the attacker. When the two calls agree on the victim, the plugin adds one kill to that attacker. It skips building and neutral victims, same-owner casualties, and deaths without a matching attacker.
 2. **Track the unit for the match.** Counters live in memory, keyed by unit and owner. Unit creation clears records for recycled unit slots. Starting a new match or replay clears the previous counts. A replay rebuilds counts from the combat events the game plays back.
 3. **Draw the readout.** The plugin identifies the unit shown in War2's single-unit panel and confirms that its creation serial appears in the SDK's visibility-filtered unit list. It draws the 12-pixel badge and caption using War2's own HUD renderer. The build embeds the badges from [the source artwork](assets/rank-icons.png).
 
