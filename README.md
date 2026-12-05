@@ -1,6 +1,6 @@
 # W2R Kill Counter
 
-**Unit Veterancy** is a cosmetic plugin for Warcraft II Remastered. Select one living unit to see its rank badge and kills below **Speed** in the unit panel. The badge sits to the left of the centered rank and kill count.
+**Unit Veterancy** is a cosmetic plugin for Warcraft II Remastered. Select one living unit to see its rank badge and kills above **Armor** in the unit panel. The badge sits to the left of the centered rank and kill count.
 
 | Confirmed kills | Rank | Badge |
 | ---: | --- | --- |
@@ -19,7 +19,7 @@ The readout supports single-player, multiplayer, observer mode, and replay playb
 
 ## Build the install package
 
-Run these commands in PowerShell from the repository root. The example builds version **0.2.8**. The package name is read from the manifest so the same commands work for later versions.
+Run these commands in PowerShell from the repository root. The example builds version **0.2.9**. The package name is read from the manifest so the same commands work for later versions.
 
 ```powershell
 rustup target add i686-pc-windows-msvc
@@ -53,7 +53,7 @@ cargo test --locked --target i686-pc-windows-msvc
 cargo clippy --locked --target i686-pc-windows-msvc --all-targets -- -D warnings
 ```
 
-For an in-game check, select one Footman or Grunt, land a killing blow, and look for `Soldier  1 kill` below Speed. Select another unit and verify it has its own count. Check a visible computer-controlled unit and repeat in a multiplayer match and a replay. Check Classic and HD for spacing. Live multiplayer and replay kill attribution are still pending in-game validation.
+For an in-game check, select one Footman or Grunt, land a killing blow, and look for `Soldier  1 kill` above Armor. Check a spellcaster to make sure Magic stays readable. Select another unit and verify it has its own count. Check a visible computer-controlled unit and repeat in a multiplayer match and a replay. Check Classic and HD for spacing. Live multiplayer and replay kill attribution are still pending in-game validation.
 
 If the readout is missing, look for `Unit Veterancy ready` or an error mentioning `w2r-unit-veterancy` in `%USERPROFILE%\Saved Games\Warcraft2Remastered\w2r\logs\w2r.log`. A supported game build and both capabilities are required.
 

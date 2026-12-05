@@ -95,7 +95,7 @@ source = "git+https://github.com/hastinbe/w2r-sdk.git?rev=b897abf568a54ae316a7cf
 
 [[package]]
 name = "w2r-unit-veterancy"
-version = "0.2.8"
+version = "0.2.9"
 dependencies = [
  "png",
  "w2r-abi",

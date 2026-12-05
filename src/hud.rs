@@ -224,7 +224,8 @@ fn placement(bounds: [f32; 4], clip: [f32; 4], unit_y: i32, text_width: f32) -> 
     let left = bounds[0].max(clip[0]) + 2.0;
     let right = (bounds[0] + bounds[2]).min(clip[0] + clip[2]) - 2.0;
     let half_width = (center - left).min(right - center);
-    let row_y = bounds[1] + unit_y as f32 + 141.0;
+    // Use the gap between Level and Armor, above any optional stats.
+    let row_y = bounds[1] + unit_y as f32 + 48.0;
     if half_width * 2.0 < text_width + 4.0
         || row_y < clip[1]
         || row_y + SIDE as f32 > clip[1] + clip[3]
@@ -273,7 +274,7 @@ mod tests {
     fn layout_centers_the_label_independently_of_the_badge() {
         let panel = [8.0, 160.0, 188.0, 176.0];
         let pos = placement(panel, panel, 5, 70.0).unwrap();
-        assert_eq!(pos.row_y, 306.0);
+        assert_eq!(pos.row_y, 213.0);
         assert_eq!(pos.label_x + pos.label_width * 0.5, 102.0);
         assert_eq!(pos.icon_x, Some(52.0));
 
