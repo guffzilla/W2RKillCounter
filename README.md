@@ -1,6 +1,22 @@
 # W2R Kill Counter
 
-**Unit Veterancy** is a cosmetic plugin for Warcraft II Remastered. Select one living unit to see its rank badge and kills above **Armor** in the unit panel. The badge sits to the left of the centered rank and kill count.
+**Unit Veterancy** tracks kills for individual units in Warcraft II Remastered. Select a living unit to see its kill count and rank badge above **Armor** in the unit panel. A unit earns one kill when it lands a confirmed killing blow. Ranks progress from Recruit to Soldier, Veteran, and Elite as kills add up.
+
+This is a plugin for [W2R Mod Loader](https://github.com/hastinbe/w2r-mod-loader-releases/releases/latest). It adds a display only. Unit stats, combat rules, and match networking are unaffected.
+
+## Install the test build
+
+Requires Warcraft II Remastered build **1.0.2.2818** and W2R Mod Loader core **2.15.2** or newer.
+
+1. Close Warcraft II Remastered. If you haven't set up the loader yet, download and run `W2R-Mod-Loader-Setup.exe`, then open W2R Mod Loader and choose **Install the mod and plugins** on the **Home** page. [Download W2R Mod Loader](https://github.com/hastinbe/w2r-mod-loader-releases/releases/latest)
+2. Download the prebuilt plugin ZIP and keep it intact. [Download Unit Veterancy 0.2.9](https://github.com/guffzilla/W2RKillCounter/releases/download/v0.2.9/w2r-unit-veterancy-0.2.9.zip)
+3. In W2R Mod Loader, open **Settings** and enable **Allow native plugins (DLLs) from files**.
+4. Open **Installed → Install from file** and select `w2r-unit-veterancy-0.2.9.zip`. Review and approve `game.read` and `hooks.raw` when prompted.
+5. Confirm **Unit Veterancy** is enabled under **Installed**, then launch Warcraft II through Battle.net. Start a custom game and select one unit. A fresh unit shows **Recruit** and **0 kills**. Its first confirmed kill promotes it to **Soldier**.
+
+Use **Install from file** again to update an earlier version. To turn the plugin off, disable **Unit Veterancy** in the manager and relaunch War2. [Report test results or problems](https://github.com/guffzilla/W2RKillCounter/issues)
+
+## Ranks and supported modes
 
 | Confirmed kills | Rank | Badge |
 | ---: | --- | --- |
@@ -9,18 +25,7 @@
 | 3–5 | Veteran | Three gold chevrons |
 | 6+ | Elite | A gold crown and three chevrons |
 
-The readout supports single-player, multiplayer, observer mode, and replay playback. In a live game, you can inspect your own units and visible enemy units, including computer-controlled units. Groups, buildings, and neutral units are excluded. The plugin changes only your display. It sends no kill data over the network, and other players can join without it.
-
-## Install the test build
-
-Requires Warcraft II Remastered build **1.0.2.2818** and [W2R Mod Loader](https://github.com/hastinbe/w2r-mod-loader-releases) core **2.15.2** or newer.
-
-1. Download [`w2r-unit-veterancy-0.2.9.zip`](https://github.com/guffzilla/W2RKillCounter/releases/download/v0.2.9/w2r-unit-veterancy-0.2.9.zip) from the [v0.2.9 test release](https://github.com/guffzilla/W2RKillCounter/releases/tag/v0.2.9). Keep the ZIP intact.
-2. Close Warcraft II Remastered. Open W2R Mod Loader and enable **Allow native plugins (DLLs) from files** in **Settings**.
-3. Go to **Installed → Install from file** and select the downloaded ZIP. Review and approve `game.read` and `hooks.raw` when prompted.
-4. Confirm **Unit Veterancy** is enabled. Launch War2 through Battle.net, start a custom game against the computer, and select a single living unit. Look for **Recruit** and **0 kills** above **Armor**. After the unit lands a killing blow, the readout should show **Soldier** and **1 kill**.
-
-The ZIP contains the prebuilt plugin. Use the same **Install from file** steps to update an earlier version. To turn the plugin off, disable **Unit Veterancy** in the manager and relaunch War2. Share test results or report problems in [GitHub Issues](https://github.com/guffzilla/W2RKillCounter/issues).
+The readout is designed for single-player, multiplayer, observer mode, and replay playback. In live games you can inspect your own units and visible enemy units. Groups, buildings, and neutral units are excluded. Other players can join without the plugin. Live multiplayer and replay kill counting are still being tested.
 
 ## Build the install package from source
 
