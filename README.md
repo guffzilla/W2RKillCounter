@@ -11,15 +11,20 @@
 
 The readout supports single-player, multiplayer, observer mode, and replay playback. In a live game, you can inspect your own units and visible enemy units, including computer-controlled units. Groups, buildings, and neutral units are excluded. The plugin changes only your display. It sends no kill data over the network, and other players can join without it.
 
-## Requirements
+## Install the test build
 
-- Warcraft II Remastered game build **1.0.2.2818**
-- [W2R Mod Loader](https://github.com/hastinbe/w2r-mod-loader-releases) core **2.15.2** or newer
-- For building from source, Rust **1.85** or newer with the 32-bit Windows target and the Visual Studio C++ build tools
+Requires Warcraft II Remastered build **1.0.2.2818** and [W2R Mod Loader](https://github.com/hastinbe/w2r-mod-loader-releases) core **2.15.2** or newer.
 
-## Build the install package
+1. Download [`w2r-unit-veterancy-0.2.9.zip`](https://github.com/guffzilla/W2RKillCounter/releases/download/v0.2.9/w2r-unit-veterancy-0.2.9.zip) from the [v0.2.9 test release](https://github.com/guffzilla/W2RKillCounter/releases/tag/v0.2.9). Keep the ZIP intact.
+2. Close Warcraft II Remastered. Open W2R Mod Loader and enable **Allow native plugins (DLLs) from files** in **Settings**.
+3. Go to **Installed → Install from file** and select the downloaded ZIP. Review and approve `game.read` and `hooks.raw` when prompted.
+4. Confirm **Unit Veterancy** is enabled. Launch War2 through Battle.net, start a custom game against the computer, and select a single living unit. Look for **Recruit** and **0 kills** above **Armor**. After the unit lands a killing blow, the readout should show **Soldier** and **1 kill**.
 
-Run these commands in PowerShell from the repository root. The example builds version **0.2.9**. The package name is read from the manifest so the same commands work for later versions.
+The ZIP contains the prebuilt plugin. Use the same **Install from file** steps to update an earlier version. To turn the plugin off, disable **Unit Veterancy** in the manager and relaunch War2. Share test results or report problems in [GitHub Issues](https://github.com/guffzilla/W2RKillCounter/issues).
+
+## Build the install package from source
+
+Building requires Rust **1.85** or newer and the Visual Studio C++ build tools. Run these commands in PowerShell from the repository root.
 
 ```powershell
 rustup target add i686-pc-windows-msvc
@@ -35,7 +40,7 @@ Compress-Archive -LiteralPath @(
 ) -DestinationPath "dist/w2r-unit-veterancy-$version.zip" -Force
 ```
 
-Close the game. In the W2R Mod Loader settings, enable **Allow native plugins (DLLs) from files**. Go to **Installed → Install from file**, select the ZIP, and review the requested capabilities. Enable **Unit Veterancy** and launch the game normally through Battle.net.
+Install the ZIP from `dist` using the [same steps as the test build](#install-the-test-build).
 
 ## How it works
 
