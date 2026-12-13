@@ -31,7 +31,7 @@ struct TextStyle {
     extras: [u32; 3],
 }
 
-// Nuklear layout fields for W2R build 1.0.2.2818. The active window and its canvas
+// Nuklear layout fields for W2R builds 1.0.2.2818 and 1.0.2.3110. The active window and its canvas
 // are valid only inside the stock HUD draw call. See wc2r-plus's struct_offsets.h.
 const CURRENT_WINDOW: usize = 0x3d28;
 const WINDOW_BUFFER: usize = 0x64;

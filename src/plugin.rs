@@ -17,7 +17,7 @@ type UnitCreate = unsafe extern "C" fn(u32, u32, u32, u32) -> *mut c_void;
 type HudUnitInfo = unsafe extern "C" fn(i32, i32, i32, i32, i32, i32);
 
 // UnitCreate assigns the creation serial. KillCredit reads the type and owner.
-// Layout verified for build 1.0.2.2818.
+// Layout verified for builds 1.0.2.2818 and 1.0.2.3110.
 const UNIT_SERIAL_OFFSET: usize = 0x14;
 const UNIT_TYPE_OFFSET: usize = 0x27;
 const UNIT_OWNER_OFFSET: usize = 0x2c;
