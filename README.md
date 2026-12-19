@@ -6,12 +6,12 @@ This is a plugin for [W2R Mod Loader](https://github.com/hastinbe/w2r-mod-loader
 
 ## Install the test build
 
-Unit Veterancy **0.2.11** supports Warcraft II Remastered **1.0.2.3110** with W2R core **2.254.0** or a newer core for that build. Build **1.0.2.2818** remains supported with a matching core starting at **2.15.2**.
+For Warcraft II Remastered **1.0.2.3117**, use Unit Veterancy **0.2.12** with W2R core **2.310.0** or a newer core for that build. Update the core before installing the plugin. Builds **1.0.2.3110** and **1.0.2.2818** remain supported with matching cores starting at **2.254.0** and **2.15.2**, respectively.
 
 1. Close Warcraft II Remastered. If you haven't set up the loader yet, download and run `W2R-Mod-Loader-Setup.exe`, then open W2R Mod Loader and choose **Install the mod and plugins** on the **Home** page. [Download W2R Mod Loader](https://github.com/hastinbe/w2r-mod-loader-releases/releases/latest)
-2. Download the prebuilt plugin ZIP and keep it intact. [Download Unit Veterancy 0.2.11](https://github.com/guffzilla/W2RKillCounter/releases/download/v0.2.11/w2r-unit-veterancy-0.2.11.zip)
+2. Download the prebuilt plugin ZIP and keep it intact. [Download Unit Veterancy 0.2.12](https://github.com/guffzilla/W2RKillCounter/releases/download/v0.2.12/w2r-unit-veterancy-0.2.12.zip)
 3. In W2R Mod Loader, open **Settings** and enable **Allow native plugins (DLLs) from files**.
-4. Open **Installed → Install from file** and select `w2r-unit-veterancy-0.2.11.zip`. Review and approve `game.read` and `hooks.raw` when prompted.
+4. Open **Installed → Install from file** and select `w2r-unit-veterancy-0.2.12.zip`. Review and approve `game.read` and `hooks.raw` when prompted.
 5. Confirm **Unit Veterancy** is enabled under **Installed**, then launch Warcraft II through Battle.net. In a custom game, select a fresh unit or a newly completed Guard or Cannon Tower. It starts at **Recruit** with **0 kills**. Its first confirmed kill promotes it to **Soldier**.
 
 Use **Install from file** again to update an earlier version. To turn the plugin off, disable **Unit Veterancy** in the manager and relaunch War2. [Report test results or problems](https://github.com/guffzilla/W2RKillCounter/issues)
